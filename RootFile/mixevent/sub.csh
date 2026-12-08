@@ -237,8 +237,14 @@ while ($i <= $numFiles)
     echo \<output fromScratch=\"$i.log\" toURL=\"file:$OutputURL\" /\> >> $SubXml
     set HC = "H_"
     set TC = "T_"
-    echo \<output fromScratch=\"$OutputName$HC$i\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
-    echo \<output fromScratch=\"$OutputName$TC$i\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
+    if ($If_SideBand_A == 0) then
+        echo \<output fromScratch=\"$OutputName$HC$i\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
+        echo \<output fromScratch=\"$OutputName$TC$i\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
+    else
+        echo \<output fromScratch=\"$OutputName$HC${i}\_SideBandA\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
+        echo \<output fromScratch=\"$OutputName$TC${i}\_SideBandA\.root\" toURL=\"file:$OutputURL\" /\> >> $SubXml
+    endif
+    
     echo \</job\> >> $SubXml
 
     star-submit-beta $SubXml
