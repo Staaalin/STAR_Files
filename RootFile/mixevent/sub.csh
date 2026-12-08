@@ -81,6 +81,8 @@ set FilesPerJob = "$<"
 echo "Set Start and End? 0:no , 1:yes"
 set Mode = "$<"
 
+echo "If Sideband A? 0:no , 1:yes"
+set If_SideBand_A = "$<"
 
 echo "Recording Method? 0:normal , 1:yes"
 echo "0:Normal, without efficiency correction, normal TH*D"
@@ -183,7 +185,7 @@ while ($i <= $numFiles)
     # echo root \-b MixEvent\.C$LeftBrackets$Quo\$midname$Quo,\$StartFileIndex,\$EndFileIndex,\$OutputFileIndex,$Quo\$outmidname$Quo,\$A_PDG,\$B_PDG,0,$SLMEIndex,$CutIndex$RightBrackets >> $SubXml
     # echo root \-b MM\.C$LeftBrackets$Quo\$midname$Quo,$Quo\$DataName$Quo,\$StartFileIndex,\$EndFileIndex,\$OutputFileIndex,$Quo\$outmidname$Quo,\$A_PDG,\$B_PDG,0,$SLMEIndex,$CutIndex$RightBrackets >> $SubXml
     # echo ./MM \"$InputName\" \"$DataName\" \$StartFileIndex \$EndFileIndex \$OutputFileIndex \"$OutputName\" $A_PDG $B_PDG 0 $SLMEIndex $CutIndex >> $SubXml
-    echo ./MM \"\$FILELIST\" \"$DataName\" \$OutputFileIndex \"$OutputName\" $A_PDG $B_PDG 0 $SLMEIndex $RecordingMethod $CutIndex >> $SubXml
+    echo ./MM \"\$FILELIST\" \"$DataName\" \$OutputFileIndex \"$OutputName\" $A_PDG $B_PDG 0 $SLMEIndex $If_SideBand_A $RecordingMethod $CutIndex >> $SubXml
     # echo root4star \-b MixEventTest\.C$LeftBrackets$Quo\$midname$Quo,\$StartFileIndex,\$EndFileIndex,\$OutputFileIndex,$Quo\$outmidname$Quo,\$A_PDG,\$B_PDG$RightBrackets >> $SubXml
     echo ls  >> $SubXml
     echo \</command\> >> $SubXml

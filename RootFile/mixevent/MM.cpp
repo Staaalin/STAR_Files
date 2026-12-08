@@ -131,6 +131,8 @@ const float AyCut[] = {-10000.0   ,     10000.0}; // A_y
 int FeedDown[] = { 0 };
 const float EtaCut[] = {-1.5 , 1.5}; // EtaCut for both A and B
 const float MassSigmaWidth = 3.0;
+const float SideBandMassSigmaWidthL = 5.0;
+const float SideBandMassSigmaWidthR = 10.0;
 // int MultRemain = 1+197;// p+Au
 int MultRemain = 2+197;// d+Au
 // int MultRemain = 197+197;// Au+Au
@@ -176,6 +178,7 @@ void MM(
     int B_PDG,
     int Mode,
     int SP_ME,
+    int If_SideBand_A,
     int RecordingMethod = 0,
     int CutID = 0
 ) {
@@ -823,7 +826,9 @@ void MM(
         // 遍历粒子，筛选A、B、C、D
         for (i=0;i<PDGMult;i++){
             if (PDG->at(i) == A_PDG) {
-                if (fabs(InvariantMass->at(i) - AMass) <= MassSigmaWidth*AMassSigma) {
+                if (((If_SideBand_A == 0)&&(fabs(InvariantMass->at(i) - AMass) <= MassSigmaWidth*AMassSigma))
+                    ||
+                    ((If_SideBand_A == 1)&&(fabs(InvariantMass->at(i) - AMass) >= SideBandMassSigmaWidthL*AMassSigma)&&(fabs(InvariantMass->at(i) - AMass) <= SideBandMassSigmaWidthR*AMassSigma))) {
 
                     if (IfRemoveHighTPCsigma) {
                         if (abs(A_PDG) == 321) {
@@ -1075,6 +1080,9 @@ void MM(
     TString OutputFileName = OutMidName;
     OutputFileName += "H_";
     OutputFileName += OutputFileIndex;
+    if (If_SideBand_A == 1) {
+        OutputFileName += "_SideBandA";
+    }
     OutputFileName += ".root";
     TFile *fileA = new TFile(OutputFileName, "RECREATE");
     TDirectory *folder_kStar     = fileA->mkdir("kStar");
@@ -1172,10 +1180,10 @@ void MM(
 
 int main(int argc, char** argv) {
     // 检查参数数量
-    if(argc < 10) {
+    if(argc < 11) {
         std::cerr << "Usage: " << argv[0] 
                   << " MidName DataName OutputFileIndex OutMidName"
-                  << " A_PDG B_PDG Mode SP_ME [CutID]" << std::endl;
+                  << " A_PDG B_PDG Mode SP_ME IfSidebandA [CutID]" << std::endl;
         return 1;
     }
 
@@ -1189,7 +1197,8 @@ int main(int argc, char** argv) {
         atoi(argv[7]),
         atoi(argv[8]),
         atoi(argv[9]),
-        (argc > 10 ? atoi(argv[10]) : 0)
+        atoi(argv[10]),
+        (argc > 11 ? atoi(argv[11]) : 0)
     );
 
     return 0;
